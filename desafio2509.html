@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minha Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #f8f8f8;
+      color: #333;
+    }
+    header {
+      background-color: #000;
+      color: #fff;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    .hero {
+      padding: 100px 20px;
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1581091012184-4c4c7bdf61b4?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    .form-section {
+      padding: 60px 20px;
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      border-radius: 8px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #000;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 14px;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+      border-radius: 4px;
+    }
+    button:hover {
+      background-color: #444;
+      transform: translateY(-2px);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000;
+      color: white;
+      margin-top: 40px;
+    }
+    
+    /* Animações personalizadas */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="animate__animated animate__fadeInDown">
+    <h1>Minha Marca Luxuosa</h1>
+  </header>
+
+  <!-- Texto principal com animação -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="animate__animated animate__fadeInUp animate__delay-1s">Descubra o Futuro do Estilo</h1>
+      <p class="animate__animated animate__fadeInUp animate__delay-2s">Cadastre-se para receber novidades exclusivas sobre design e luxo.</p>
+    </div>
+  </section>
+
+  <!-- Formulário de contato -->
+  <section class="form-section animate-on-scroll">
+    <h2 class="animate__animated animate__fadeIn">Entre em Contato</h2>
+    <form>
+      <input type="text" name="nome" placeholder="Nome" required class="animate__animated animate__fadeInLeft animate__delay-1s" />
+      <input type="text" name="sobrenome" placeholder="Sobrenome" required class="animate__animated animate__fadeInRight animate__delay-1s" />
+      <input type="tel" name="telefone" placeholder="Telefone" required class="animate__animated animate__fadeInLeft animate__delay-2s" />
+      <input type="email" name="email" placeholder="E-mail" required class="animate__animated animate__fadeInRight animate__delay-2s" />
+      <textarea name="mensagem" placeholder="Sua mensagem" rows="4" class="animate__animated animate__fadeInUp animate__delay-3s"></textarea>
+      <button type="submit" class="animate__animated animate__pulse animate__delay-3s">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="animate__animated animate__fadeInUp animate__delay-1s">
+    © 2025 Minha Marca Luxuosa. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Animação ao rolar a página
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.1
+      });
+      
+      elements.forEach(element => {
+        observer.observe(element);
+      });
+      
+      // Animação de entrada para os campos do formulário
+      const formInputs = document.querySelectorAll('input, textarea');
+      formInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.classList.add('animate__pulse');
+        });
+        
+        input.addEventListener('blur', function() {
+          this.classList.remove('animate__pulse');
+        });
+      });
+      
+      // Animação no botão de envio
+      const submitButton = document.querySelector('button[type="submit"]');
+      submitButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.remove('animate__pulse');
+        this.classList.add('animate__rubberBand');
+        
+        // Simular envio do formulário
+        setTimeout(() => {
+          alert('Formulário enviado com sucesso!');
+          this.classList.remove('animate__rubberBand');
+          this.classList.add('animate__pulse');
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
